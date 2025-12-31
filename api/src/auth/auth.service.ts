@@ -82,7 +82,7 @@ export class AuthService {
         subject: 'Welcome to TextBee - Lets get started!',
         template: 'welcome-1',
         context: { name: user.name },
-        from: 'vernu vernu@textbee.dev',
+        from: process.env.FROM_EMAIL || 'noreply@example.com',
       })
     }
 
@@ -143,7 +143,7 @@ export class AuthService {
       subject: 'Welcome to TextBee - Lets get started!',
       template: 'welcome-1',
       context: { name: user.name },
-      from: 'vernu vernu@textbee.dev',
+      from: process.env.FROM_EMAIL || 'noreply@example.com',
     })
 
     this.sendEmailVerificationEmail(user).catch((e) => {
@@ -197,7 +197,8 @@ export class AuthService {
     })
     await passwordReset.save()
 
-    const resetLink = `${process.env.FRONTEND_URL || 'https://textbee.dev'}/reset-password?email=${encodeURIComponent(user.email)}&otp=${otp}`
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000'
+    const resetLink = `${frontendUrl}/reset-password?email=${encodeURIComponent(user.email)}&otp=${otp}`
 
     await this.mailService.sendEmailFromTemplate({
       to: user.email,
@@ -300,7 +301,8 @@ export class AuthService {
     })
     await emailVerification.save()
 
-    const verificationLink = `${process.env.FRONTEND_URL || 'https://textbee.dev'}/verify-email?userId=${user._id}&verificationCode=${verificationCode}`
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000'
+    const verificationLink = `${frontendUrl}/verify-email?userId=${user._id}&verificationCode=${verificationCode}`
 
     await this.mailService.sendEmailFromTemplate({
       to: user.email,

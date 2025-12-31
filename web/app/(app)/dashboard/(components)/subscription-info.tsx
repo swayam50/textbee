@@ -254,7 +254,7 @@ export default function SubscriptionInfo() {
           </Link>
         ) : (
           <Link
-            href='https://polar.sh/textbee/portal/'
+            href='#'
             className='text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-md transition-colors'
           >
             Manage Subscription →

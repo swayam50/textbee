@@ -50,17 +50,19 @@ android {
             dimension "environment"
             applicationId "com.vernu.sms.dev"
             versionNameSuffix "-dev"
-            buildConfigField "String", "API_BASE_URL", '"https://api.dev.textbee.dev/api/v1/"'
+            buildConfigField "String", "API_BASE_URL", project.findProperty("API_BASE_URL_DEV") ?: '"http://10.0.2.2:3001/api/v1/"'
             buildConfigField "String", "ENVIRONMENT", '"development"'
-            resValue "string", "app_name", "textbee.dev (Dev)"
+            buildConfigField "String", "DOWNLOAD_URL", project.findProperty("DOWNLOAD_URL") ?: '""'
+            resValue "string", "app_name", "TextBee (Dev)"
         }
         
         prod {
             dimension "environment"
             applicationId "com.vernu.sms"
-            buildConfigField "String", "API_BASE_URL", '"https://api.textbee.dev/api/v1/"'
+            buildConfigField "String", "API_BASE_URL", project.findProperty("API_BASE_URL_PROD") ?: '"http://10.0.2.2:3001/api/v1/"'
             buildConfigField "String", "ENVIRONMENT", '"production"'
-            resValue "string", "app_name", "textbee.dev"
+            buildConfigField "String", "DOWNLOAD_URL", project.findProperty("DOWNLOAD_URL") ?: '""'
+            resValue "string", "app_name", "TextBee"
         }
     }
 

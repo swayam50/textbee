@@ -18,7 +18,8 @@ declare global {
 }
 
 const TURNSTILE_SCRIPT_ID = 'cf-turnstile-script'
-const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+// Turnstile script URL - configure via environment variable if you want to use a different CDN
+const TURNSTILE_SCRIPT_SRC = process.env.NEXT_PUBLIC_TURNSTILE_SCRIPT_URL || 'https://challenges.cloudflare.com/turnstile/v0/api.js'
 
 let loadTurnstilePromise: Promise<void> | null = null
 

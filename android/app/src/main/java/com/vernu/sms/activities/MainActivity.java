@@ -214,7 +214,7 @@ public class MainActivity extends AppCompatActivity {
         });
         scanQRBtn.setOnClickListener(view -> {
             IntentIntegrator intentIntegrator = new IntentIntegrator(MainActivity.this);
-            intentIntegrator.setPrompt("Go to textbee.dev/dashboard and click Register Device to generate QR Code");
+            intentIntegrator.setPrompt("Go to your dashboard and click Register Device to generate QR Code");
             intentIntegrator.setRequestCode(SCAN_QR_REQUEST_CODE);
             intentIntegrator.initiateScan();
         });
@@ -222,9 +222,16 @@ public class MainActivity extends AppCompatActivity {
         checkUpdatesBtn.setOnClickListener(view -> {
             String versionInfo = BuildConfig.VERSION_NAME + "(" + BuildConfig.VERSION_CODE + ")";
             String encodedVersionInfo = android.net.Uri.encode(versionInfo);
-            String downloadUrl = "https://textbee.dev/download?currentVersion=" + encodedVersionInfo;
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(downloadUrl));
-            startActivity(browserIntent);
+            // Download URL removed - configure via BuildConfig or environment variable
+            String downloadUrl = BuildConfig.DOWNLOAD_URL;
+            if (downloadUrl != null && !downloadUrl.isEmpty()) {
+                downloadUrl = downloadUrl + "?currentVersion=" + encodedVersionInfo;
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(downloadUrl));
+                startActivity(browserIntent);
+            } else {
+                // Show a message that download URL is not configured
+                android.widget.Toast.makeText(MainActivity.this, "Download URL not configured", android.widget.Toast.LENGTH_SHORT).show();
+            }
         });
     }
 

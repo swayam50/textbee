@@ -47,25 +47,9 @@ export default function DownloadPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    async function fetchReleases() {
-      try {
-        const response = await fetch(
-          'https://api.github.com/repos/vernu/textbee/releases'
-        )
-        if (!response.ok) {
-          throw new Error('Failed to fetch releases')
-        }
-        const data = await response.json()
-        setReleases(data)
-      } catch (err) {
-        setError('Failed to load releases. Please try again later.')
-        console.error(err)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchReleases()
+    // GitHub API removed for privacy
+    setError('Releases are not available.')
+    setLoading(false)
   }, [])
 
   // Get the latest stable release (not prerelease)
@@ -318,7 +302,7 @@ export default function DownloadPage() {
               className='text-gray-600 dark:text-gray-400'
             >
               <Link
-                href='https://github.com/vernu/textbee/releases'
+                href='#'
                 target='_blank'
                 rel='noopener noreferrer'
               >

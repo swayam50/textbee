@@ -112,20 +112,8 @@ export const SurveyModal = () => {
 
   // Generate the Google Form URL with prefilled data
   const getFormUrl = () => {
-    if (!currentUser) return ''
-
-    const baseUrl =
-      'https://docs.google.com/forms/d/e/1FAIpQLSe8Vd6bDvJYxwWFaWHyMYrTrrij0cSquteQiYlvggQLzLJxAw/viewform'
-    const nameParam = encodeURIComponent(currentUser.name || '').replace(
-      /%20/g,
-      '+'
-    )
-    const emailParam = encodeURIComponent(currentUser.email || '').replace(
-      /%20/g,
-      '+'
-    )
-
-    return `${baseUrl}?usp=pp_url&entry.2069418346=${nameParam}&entry.292129827=${emailParam}`
+    // Survey form removed for privacy
+    return ''
   }
 
   return (

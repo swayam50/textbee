@@ -448,7 +448,7 @@ export default function AccountSettings() {
             </Link>
           ) : (
             <Link
-              href='https://polar.sh/textbee/portal/'
+              href='#'
               className='text-xs font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 px-3 py-1.5 rounded-md transition-colors'
             >
               Manage Subscription →

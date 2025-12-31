@@ -163,14 +163,14 @@ export class AbandonedCheckoutService {
         name: user.name?.split(' ')?.[0] || 'there',
         email: user.email,
         checkoutUrl:
-          'https://app.textbee.dev/checkout/pro' /*session.checkoutUrl*/,
+          `${process.env.FRONTEND_URL || 'http://localhost:3000'}/checkout/pro` /*session.checkoutUrl*/,
         planName: this.extractPlanNameFromPayload(session.payload),
         expiresAt: session.expiresAt,
       }
 
       await this.mailService.sendEmailFromTemplate({
         to: user.email,
-        from: 'support@textbee.dev',
+        from: process.env.SUPPORT_EMAIL || 'support@example.com',
         subject: emailConfig.subject,
         template: emailConfig.template,
         context: emailContext,

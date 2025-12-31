@@ -53,7 +53,7 @@
             <div class='code-block'>
               // Send notification when order status changes<br />
               const response = await
-              axios.post('https://api.textbee.dev/api/v1/gateway/{DEVICE_ID}/send-sms',
+              axios.post('/api/v1/gateway/{DEVICE_ID}/send-sms',
               {<br />
               &nbsp;&nbsp;recipients: ['+1234567890'],<br />
               &nbsp;&nbsp;message: 'Your order #12345 has been shipped! Track at
@@ -79,7 +79,7 @@
               900000);<br /><br />
               // Send it via SMS<br />
               await
-              axios.post('https://api.textbee.dev/api/v1/gateway/{DEVICE_ID}/send-sms',
+              axios.post('/api/v1/gateway/{DEVICE_ID}/send-sms',
               {<br />
               &nbsp;&nbsp;recipients: ['+1234567890'],<br />
               &nbsp;&nbsp;message: `Your verification code is:
@@ -90,7 +90,7 @@
         </div>
 
         <p style="text-align: center; margin-top: 20px;">
-          <a href="https://textbee.dev/use-cases" style="color: #4A90E2; text-decoration: underline;">
+          <a href="/use-cases" style="color: #4A90E2; text-decoration: underline;">
             Explore more use cases →
           </a>
         </p>
@@ -106,23 +106,23 @@
         <ol>
           <li><strong>Download our Android app</strong>
             from
-            <a href='https://dl.textbee.dev'>dl.textbee.dev</a></li>
+            the download page</li>
           <li><strong>Log in to your dashboard</strong>
             at
-            <a href='https://textbee.dev/dashboard'>textbee.dev/dashboard</a>
+            <a href='/dashboard'>your dashboard</a>
             and generate a QR code</li>
           <li><strong>Scan the QR code</strong>
             with the app to connect your device</li>
         </ol>
 
         <p style="text-align: center; margin: 20px 0;">
-          <a href="https://textbee.dev/docs/quick-start" style="color: #4A90E2; text-decoration: underline;">
+          <a href="/quickstart" style="color: #4A90E2; text-decoration: underline;">
             View our Quick Start Guide →
           </a>
         </p>
 
         <div style='text-align: center;'>
-          <a href='https://textbee.dev/dashboard' class='button'>Access Your
+          <a href='/dashboard' class='button'>Access Your
             Dashboard</a>
         </div>
 
@@ -133,9 +133,9 @@
         <p>Best regards,<br />The textbee.dev Team</p>
 
         <div class='social-links'>
-          <a href='https://discord.gg/d7vyfBpWbQ'>Join our Discord Community</a>
+          <a href='#'>Join our Discord Community</a>
           |
-          <a href='https://github.com/vernu/textbee'>Star us on GitHub</a>
+          <a href='#'>Star us on GitHub</a>
         </div>
       </div>
 

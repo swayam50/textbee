@@ -76,7 +76,7 @@ export default function GetStartedCard() {
                 <p className="text-sm text-muted-foreground">
                   Install the TextBee app on your Android device
                 </p>
-                <Button variant="outline" size="sm" className="mt-2" onClick={() => window.open('https://dl.textbee.dev', '_blank')}>
+                <Button variant="outline" size="sm" className="mt-2" onClick={() => window.open('/download', '_blank')}>
                   <Download className="mr-2 h-4 w-4" />
                   Download App APK
                 </Button>

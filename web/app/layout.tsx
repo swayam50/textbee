@@ -10,8 +10,6 @@ import { authOptions } from '@/lib/auth'
 
 export const metadata: Metadata = {
   title: 'textbee.dev - sms gateway - dashboard',
-
-  metadataBase: new URL('https://textbee.dev'),
 }
 
 export default async function RootLayout({ children }: PropsWithChildren) {
