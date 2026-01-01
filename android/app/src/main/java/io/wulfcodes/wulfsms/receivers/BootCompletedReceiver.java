@@ -11,7 +11,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import io.wulfcodes.wulfsms.ApiManager;
 import io.wulfcodes.wulfsms.AppConstants;
 import io.wulfcodes.wulfsms.BuildConfig;
-import io.wulfcodes.wulfsms.TextBeeUtils;
+import io.wulfcodes.wulfsms.WulfSMSUtils;
 import io.wulfcodes.wulfsms.dtos.RegisterDeviceInputDTO;
 import io.wulfcodes.wulfsms.dtos.RegisterDeviceResponseDTO;
 import io.wulfcodes.wulfsms.helpers.SharedPreferenceHelper;
@@ -33,9 +33,9 @@ public class BootCompletedReceiver extends BroadcastReceiver {
                 false
             );
             
-            if(stickyNotificationEnabled && TextBeeUtils.isPermissionGranted(context, Manifest.permission.RECEIVE_SMS)){
+            if(stickyNotificationEnabled && WulfSMSUtils.isPermissionGranted(context, Manifest.permission.RECEIVE_SMS)){
                 Log.i(TAG, "Device booted, starting sticky notification service");
-                TextBeeUtils.startStickyNotificationService(context);
+                WulfSMSUtils.startStickyNotificationService(context);
             }
             
             // Report device info to server if device is registered

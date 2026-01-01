@@ -83,31 +83,14 @@ public class FCMService extends FirebaseMessagingService {
             boolean smsSent;
             
             // Try to send using default or specific SIM based on preference
-            if (preferredSim == -1) {
-                // Use default SIM
-                smsSent = SMSHelper.sendSMS(
-                    recipient, 
-                    smsPayload.getMessage(), 
-                    smsPayload.getSmsId(), 
-                    smsPayload.getSmsBatchId(), 
-                    this
-                );
-            } else {
-                // Use specific SIM
-                try {
-                    smsSent = SMSHelper.sendSMSFromSpecificSim(
-                        recipient, 
-                        smsPayload.getMessage(), 
-                        preferredSim, 
-                        smsPayload.getSmsId(), 
-                        smsPayload.getSmsBatchId(), 
-                        this
-                    );
-                } catch (Exception e) {
-                    Log.e(TAG, "Error sending SMS from specific SIM: " + e.getMessage());
-                    smsSent = false;
-                }
-            }
+            // Always use default SIM for MVP
+            smsSent = SMSHelper.sendSMS(
+                recipient, 
+                smsPayload.getMessage(), 
+                smsPayload.getSmsId(), 
+                smsPayload.getSmsBatchId(), 
+                this
+            );
             
             // Track sent and failed counts
             if (smsSent) {
@@ -125,7 +108,8 @@ public class FCMService extends FirebaseMessagingService {
 
     @Override
     public void onNewToken(String token) {
-        sendRegistrationToServer(token);
+        // sendRegistrationToServer(token);
+        Log.d(TAG, "New FCM Token: " + token);
     }
 
     private void sendRegistrationToServer(String token) {

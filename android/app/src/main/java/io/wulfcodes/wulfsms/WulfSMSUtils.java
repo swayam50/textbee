@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class TextBeeUtils {
-    private static final String TAG = "TextBeeUtils";
+public class WulfSMSUtils {
+    private static final String TAG = "WulfSMSUtils";
     
     public static boolean isPermissionGranted(Context context, String permission) {
         return ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED;

@@ -14,7 +14,7 @@ import androidx.core.app.NotificationCompat;
 
 import io.wulfcodes.wulfsms.R;
 import io.wulfcodes.wulfsms.activities.MainActivity;
-import io.wulfcodes.wulfsms.receivers.SMSBroadcastReceiver;
+
 import io.wulfcodes.wulfsms.AppConstants;
 import io.wulfcodes.wulfsms.helpers.SharedPreferenceHelper;
 

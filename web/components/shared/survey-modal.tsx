@@ -131,7 +131,7 @@ export const SurveyModal = () => {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className='sm:max-w-4xl max-h-[90vh] overflow-hidden flex flex-col'>
         <DialogHeader>
-          <DialogTitle>Help us improve textbee</DialogTitle>
+          <DialogTitle>Help us improve WulfSMS</DialogTitle>
         </DialogHeader>
 
         <div className='flex-1 min-h-0'>

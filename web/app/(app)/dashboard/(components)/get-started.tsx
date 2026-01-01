@@ -62,7 +62,7 @@ export default function GetStartedCard() {
             </div>
           </div>
           <CardDescription className="mt-2">
-            Complete these steps to start using TextBee SMS Gateway
+            Complete these steps to start using WulfSMS
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-4">
@@ -72,9 +72,9 @@ export default function GetStartedCard() {
                 1
               </div>
               <div className="space-y-1">
-                <p className="font-medium">Download TextBee App</p>
+                <p className="font-medium">Download WulfSMS App</p>
                 <p className="text-sm text-muted-foreground">
-                  Install the TextBee app on your Android device
+                  Install the WulfSMS app on your Android device
                 </p>
                 <Button variant="outline" size="sm" className="mt-2" onClick={() => window.open(process.env.NEXT_PUBLIC_DOWNLOAD_URL || '#', '_blank')}>
                   <Download className="mr-2 h-4 w-4" />
