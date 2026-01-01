@@ -114,8 +114,7 @@ export const SurveyModal = () => {
   const getFormUrl = () => {
     if (!currentUser) return ''
 
-    const baseUrl =
-      'https://docs.google.com/forms/d/e/1FAIpQLSe8Vd6bDvJYxwWFaWHyMYrTrrij0cSquteQiYlvggQLzLJxAw/viewform'
+    const baseUrl = process.env.NEXT_PUBLIC_SURVEY_URL || ''
     const nameParam = encodeURIComponent(currentUser.name || '').replace(
       /%20/g,
       '+'
@@ -148,7 +147,7 @@ export const SurveyModal = () => {
                 marginHeight={0}
                 marginWidth={0}
                 className='rounded-lg'
-                title='textbee.dev feedback survey'
+                title={`${process.env.NEXT_PUBLIC_APP_NAME} feedback survey`}
               >
                 Loading...
               </iframe>
@@ -169,7 +168,7 @@ export const SurveyModal = () => {
             size='sm'
             onClick={() => {
               const iframe = document.querySelector(
-                'iframe[title="textbee.dev feedback survey"]'
+                `iframe[title="${process.env.NEXT_PUBLIC_APP_NAME} feedback survey"]'`
               ) as HTMLIFrameElement
               if (iframe) {
                 iframe.focus()

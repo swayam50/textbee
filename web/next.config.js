@@ -16,7 +16,7 @@ const nextConfig = {
       },
       {
         source: '/android',
-        destination: 'https://dl.textbee.dev',
+        destination: process.env.NEXT_PUBLIC_DOWNLOAD_URL || 'https://github.com/wulfcodes/wulfsms/releases',
         permanent: false,
       },
     ]

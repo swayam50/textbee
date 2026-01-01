@@ -8,10 +8,14 @@ import { Session } from 'next-auth'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
-export const metadata: Metadata = {
-  title: 'textbee.dev - sms gateway - dashboard',
 
-  metadataBase: new URL('https://textbee.dev'),
+const APP_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'WulfSMS';
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} - sms gateway - dashboard`,
+  description: 'Self-hosted SMS Gateway',
+  metadataBase: new URL(APP_URL),
 }
 
 export default async function RootLayout({ children }: PropsWithChildren) {

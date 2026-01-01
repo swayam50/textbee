@@ -50,7 +50,7 @@ export default function DownloadPage() {
     async function fetchReleases() {
       try {
         const response = await fetch(
-          'https://api.github.com/repos/vernu/textbee/releases'
+          (process.env.NEXT_PUBLIC_GITHUB_URL ? `${process.env.NEXT_PUBLIC_GITHUB_URL.replace('github.com', 'api.github.com/repos')}/releases` : '')
         )
         if (!response.ok) {
           throw new Error('Failed to fetch releases')
@@ -318,7 +318,7 @@ export default function DownloadPage() {
               className='text-gray-600 dark:text-gray-400'
             >
               <Link
-                href='https://github.com/vernu/textbee/releases'
+                href='https://github.com/wulfcodes/wulfsms/releases'
                 target='_blank'
                 rel='noopener noreferrer'
               >

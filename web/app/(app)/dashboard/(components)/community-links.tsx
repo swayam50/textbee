@@ -29,37 +29,37 @@ export default function CommunityLinks() {
     {
       icon: '/images/facebook.svg',
       name: 'Facebook',
-      url: 'https://www.facebook.com/sharer/sharer.php?u=https://textbee.dev',
+      url: `https://www.facebook.com/sharer/sharer.php?u=${process.env.NEXT_PUBLIC_SITE_URL}`,
     },
     {
       icon: '/images/x.svg',
       name: 'Twitter',
-      url: 'https://twitter.com/intent/tweet?url=https://textbee.dev&text=🚀+Just+discovered+@textbeedotdev+-+an+amazing+SMS+gateway+platform!+Perfect+for+those+who+need+reliable+sms+integration.',
+      url: `https://twitter.com/intent/tweet?url=${process.env.NEXT_PUBLIC_SITE_URL}&text=🚀+Just+discovered+${process.env.NEXT_PUBLIC_APP_NAME}+-+an+amazing+SMS+gateway+platform!+Perfect+for+those+who+need+reliable+sms+integration.`,
     },
     {
       icon: '/images/linkedin2.svg',
       name: 'LinkedIn',
-      url: 'https://www.linkedin.com/sharing/share-offsite/?url=https://textbee.dev',
+      url: `https://www.linkedin.com/sharing/share-offsite/?url=${process.env.NEXT_PUBLIC_SITE_URL}`,
     },
     {
       icon: '/images/reddit.svg',
       name: 'Reddit',
-      url: 'https://www.reddit.com/submit?url=https://textbee.dev&title=textbee.dev+-+Developer-friendly+SMS+Gateway+Platform',
+      url: `https://www.reddit.com/submit?url=${process.env.NEXT_PUBLIC_SITE_URL}&title=${process.env.NEXT_PUBLIC_APP_NAME}+-+Developer-friendly+SMS+Gateway+Platform`,
     },
     {
       icon: '/images/whatsapp.svg',
       name: 'WhatsApp',
-      url: "https://api.whatsapp.com/send?text=Hey!+Check+out+textbee.dev+-+it's+a+fantastic+SMS+gateway+platform+perfect+for+those+who+need+reliable+sms+integration+🚀+https://textbee.dev",
+      url: `https://api.whatsapp.com/send?text=Hey!+Check+out+${process.env.NEXT_PUBLIC_APP_NAME}+-+it's+a+fantastic+SMS+gateway+platform+perfect+for+those+who+need+reliable+sms+integration+🚀+${process.env.NEXT_PUBLIC_SITE_URL}`,
     },
     {
       icon: '/images/telegram.svg',
       name: 'Telegram',
-      url: 'https://t.me/share/url?url=https://textbee.dev&text=🔥+Found+an+awesome+SMS+gateway+platform+-+textbee.dev!+Great+for+those+who+need+reliable+sms+integration.',
+      url: `https://t.me/share/url?url=${process.env.NEXT_PUBLIC_SITE_URL}&text=🔥+Found+an+awesome+SMS+gateway+platform+-+${process.env.NEXT_PUBLIC_APP_NAME}!+Great+for+those+who+need+reliable+sms+integration.`,
     },
     {
       icon: '/images/gmail.svg',
       name: 'Email',
-      url: "mailto:?subject=Check+out+textbee.dev+-+SMS+Gateway+Platform&body=Hi!%0A%0AI+wanted+to+share+textbee.dev+with+you+-+it's+an+excellent+SMS+gateway+platform+that's+perfect+for+those+who+need+reliable+sms+integration.%0A%0ACheck+it+out:+https://textbee.dev%0A%0ABest+regards!",
+      url: `mailto:?subject=Check+out+${process.env.NEXT_PUBLIC_APP_NAME}+-+SMS+Gateway+Platform&body=Hi!%0A%0AI+wanted+to+share+${process.env.NEXT_PUBLIC_APP_NAME}+with+you+-+it's+an+excellent+SMS+gateway+platform+that's+perfect+for+those+who+need+reliable+sms+integration.%0A%0ACheck+it+out:+${process.env.NEXT_PUBLIC_SITE_URL}%0A%0ABest+regards!`,
     },
   ]
   const [currentUrl, setCurrentUrl] = useState(socials[0].url)
@@ -97,7 +97,7 @@ export default function CommunityLinks() {
 
         {/* <Card>
         <CardHeader>
-          <CardTitle>Support on Patreon</CardTitle>
+          <CardTitle>Support {process.env.NEXT_PUBLIC_APP_NAME}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className='text-sm text-muted-foreground mb-4'>
@@ -189,7 +189,7 @@ export default function CommunityLinks() {
           </CardHeader>
           <CardContent>
             <p className='text-sm text-muted-foreground mb-4'>
-              Help others discover textbee.dev by sharing it with your network.
+              Help others discover {process.env.NEXT_PUBLIC_APP_NAME} by sharing it with your network.
             </p>
 
             <Button
@@ -197,7 +197,7 @@ export default function CommunityLinks() {
               className='w-full'
               onClick={() => setSocialOpen(true)}
             >
-              <Share2 className='mr-2 h-4 w-4' /> Share textbee.dev
+              <Share2 className='mr-2 h-4 w-4' /> Share {process.env.NEXT_PUBLIC_APP_NAME}
             </Button>
           </CardContent>
         </Card>
@@ -206,10 +206,10 @@ export default function CommunityLinks() {
         <DialogContent className='sm:max-w-[600px] min-w-[500px] text-base'>
           <DialogHeader>
             <DialogTitle className='text-primary mb-2 text-2xl font-bold'>
-              Share textbee.dev with Others
+              Share {process.env.NEXT_PUBLIC_APP_NAME} with Others
             </DialogTitle>
             <p className='text-muted-foreground'>
-              Help us grow by sharing textbee.dev with your friends and
+              Help us grow by sharing {process.env.NEXT_PUBLIC_APP_NAME} with your friends and
               colleagues!
             </p>
           </DialogHeader>
@@ -217,24 +217,23 @@ export default function CommunityLinks() {
           <div className='flex flex-col gap-6 mt-4'>
             <div className='space-y-3'>
               <h3 className='text-lg font-semibold'>Choose your platform</h3>
-               <div className='grid grid-cols-4 gap-3 p-4 bg-muted/30 rounded-lg'>
-                 {socials.map(({ icon, name, url }) => (
-                   <button
-                     key={name}
-                     type='button'
-                     title={name}
-                     onClick={() => setCurrentUrl(url)}
-                     className={`${
-                       currentUrl === url
-                         ? 'ring-2 ring-primary bg-primary/10 shadow-lg'
-                         : 'hover:bg-card hover:shadow-md'
-                     } p-3 rounded-xl border bg-card/80 backdrop-blur-sm transition-all duration-200 hover:scale-105 group`}
-                   >
-                     <div className='w-10 h-10 mx-auto bg-white dark:bg-white rounded-lg p-1 shadow-sm group-hover:shadow-md transition-shadow'>
-                       <Image src={icon} alt={name} width={20} height={20} className='w-full h-full object-contain' />
-                     </div>
-                   </button>
-                 ))}
+              <div className='grid grid-cols-4 gap-3 p-4 bg-muted/30 rounded-lg'>
+                {socials.map(({ icon, name, url }) => (
+                  <button
+                    key={name}
+                    type='button'
+                    title={name}
+                    onClick={() => setCurrentUrl(url)}
+                    className={`${currentUrl === url
+                      ? 'ring-2 ring-primary bg-primary/10 shadow-lg'
+                      : 'hover:bg-card hover:shadow-md'
+                      } p-3 rounded-xl border bg-card/80 backdrop-blur-sm transition-all duration-200 hover:scale-105 group`}
+                  >
+                    <div className='w-10 h-10 mx-auto bg-white dark:bg-white rounded-lg p-1 shadow-sm group-hover:shadow-md transition-shadow'>
+                      <Image src={icon} alt={name} width={20} height={20} className='w-full h-full object-contain' />
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
 

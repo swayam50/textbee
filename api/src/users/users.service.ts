@@ -15,7 +15,7 @@ export class UsersService {
     @InjectModel(Device.name) private deviceModel: Model<DeviceDocument>,
     private mailService: MailService,
     private billingService: BillingService,
-  ) {}
+  ) { }
 
   async findOne(params) {
     return await this.userModel.findOne(params)
@@ -92,12 +92,12 @@ export class UsersService {
           // Check if user has any devices registered or has sent/received any SMS
           const devices = await this.deviceModel.find({ user: user._id })
 
-          if (devices.length === 0 || devices.map(device=>device.sentSMSCount + device.receivedSMSCount).reduce((a,b)=>a+b,0) == 0) {
+          if (devices.length === 0 || devices.map(device => device.sentSMSCount + device.receivedSMSCount).reduce((a, b) => a + b, 0) == 0) {
             // User hasn't registered any device, send email
             await this.mailService.sendEmailFromTemplate({
               to: user.email,
               subject:
-                'Getting Started with textbee.dev - How Can We Help?',
+                `Getting Started with ${process.env.APP_NAME || 'WulfSMS'} - How Can We Help?`,
               template: 'inactive-new-user',
               context: {
                 name: user.name,
@@ -140,35 +140,39 @@ export class UsersService {
           if ((subscription?.plan as Plan)?.name === 'free') {
             const devices = await this.deviceModel.find({ user: user._id })
 
-            if (devices.length === 0 || devices.map(device=>device.sentSMSCount + device.receivedSMSCount).reduce((a,b)=>a+b,0) == 0) {
+            if (devices.length === 0 || devices.map(device => device.sentSMSCount + device.receivedSMSCount).reduce((a, b) => a + b, 0) == 0) {
               // Only send this if they haven't set up any devices after 10-14 days
+              const appName = process.env.APP_NAME || 'WulfSMS';
               await this.mailService.sendEmailFromTemplate({
                 to: user.email,
-                subject: `${user.name?.split(' ')[0]}, we'd love to help you get started with textbee.dev`,
+                subject: `${user.name?.split(' ')[0]}, we'd love to help you get started with ${appName}`,
                 template: 'inactive-new-user-day-10',
                 context: {
                   name: user.name,
                   registerDeviceUrl: `${process.env.FRONTEND_URL}/dashboard`,
+                  appName: appName,
                 },
               })
 
               console.log(`Sent inactive new user email to ${user.email}`)
             } else {
               // Only send upgrade email to active users who have at least one device
+              const appName = process.env.APP_NAME || 'WulfSMS';
               await this.mailService.sendEmailFromTemplate({
                 to: user.email,
-                subject: `${user.name?.split(' ')[0]}, unlock more capabilities with textbee.dev Pro`,
+                subject: `${user.name?.split(' ')[0]}, unlock more capabilities with ${appName} Pro`,
                 template: 'upgrade-to-pro',
                 context: {
                   name: user.name,
                   upgradeUrl: `${process.env.FRONTEND_URL}/checkout/pro`,
                   deviceCount: devices.length,
+                  appName: appName,
                 },
               })
               console.log(`Sent upgrade to pro email to ${user.email}`)
             }
           }
-          
+
           // Wait 200ms before processing the next user
           await new Promise((resolve) => setTimeout(resolve, 200))
         } catch (error) {

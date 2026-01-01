@@ -1,4 +1,5 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 import { UsersService } from '../users/users.service'
 import { JwtService } from '@nestjs/jwt'
 import * as bcrypt from 'bcryptjs'
@@ -33,8 +34,10 @@ export class AuthService {
     @InjectModel(EmailVerification.name)
     private emailVerificationModel: Model<EmailVerificationDocument>,
     private readonly mailService: MailService,
+
     private readonly turnstileService: TurnstileService,
-  ) {}
+    private readonly configService: ConfigService,
+  ) { }
 
   async login(userData: any) {
     await this.turnstileService.verify(userData.turnstileToken)
@@ -79,10 +82,10 @@ export class AuthService {
       })
       this.mailService.sendEmailFromTemplate({
         to: user.email,
-        subject: 'Welcome to TextBee - Lets get started!',
+        subject: 'Welcome to WulfSMS - Lets get started!',
         template: 'welcome-1',
         context: { name: user.name },
-        from: 'vernu vernu@textbee.dev',
+        from: `${this.configService.get('APP_NAME') || 'WulfSMS'} <${this.configService.get('SUPPORT_EMAIL')}>`,
       })
     }
 
@@ -140,10 +143,10 @@ export class AuthService {
 
     this.mailService.sendEmailFromTemplate({
       to: user.email,
-      subject: 'Welcome to TextBee - Lets get started!',
+      subject: 'Welcome to WulfSMS - Lets get started!',
       template: 'welcome-1',
       context: { name: user.name },
-      from: 'vernu vernu@textbee.dev',
+      from: `${this.configService.get('APP_NAME') || 'WulfSMS'} <${this.configService.get('SUPPORT_EMAIL')}>`,
     })
 
     this.sendEmailVerificationEmail(user).catch((e) => {
@@ -197,11 +200,11 @@ export class AuthService {
     })
     await passwordReset.save()
 
-    const resetLink = `${process.env.FRONTEND_URL || 'https://textbee.dev'}/reset-password?email=${encodeURIComponent(user.email)}&otp=${otp}`
+    const resetLink = `${process.env.FRONTEND_URL || 'https://example.com'}/reset-password?email=${encodeURIComponent(user.email)}&otp=${otp}`
 
     await this.mailService.sendEmailFromTemplate({
       to: user.email,
-      subject: 'textbee.dev - Password Reset',
+      subject: `${this.configService.get('APP_NAME') || 'WulfSMS'} - Password Reset`,
       template: 'password-reset-request',
       context: { name: user.name, resetLink, otp },
     })
@@ -236,7 +239,7 @@ export class AuthService {
 
     this.mailService.sendEmailFromTemplate({
       to: user.email,
-      subject: 'textbee.dev - Password Reset',
+      subject: `${this.configService.get('APP_NAME') || 'WulfSMS'} - Password Reset`,
       template: 'password-reset-success',
       context: { name: user.name },
     })
@@ -300,11 +303,11 @@ export class AuthService {
     })
     await emailVerification.save()
 
-    const verificationLink = `${process.env.FRONTEND_URL || 'https://textbee.dev'}/verify-email?userId=${user._id}&verificationCode=${verificationCode}`
+    const verificationLink = `${process.env.FRONTEND_URL || 'https://example.com'}/verify-email?userId=${user._id}&verificationCode=${verificationCode}`
 
     await this.mailService.sendEmailFromTemplate({
       to: user.email,
-      subject: 'textbee.dev - Verify Email',
+      subject: `${this.configService.get('APP_NAME') || 'WulfSMS'} - Verify Email`,
       template: 'verify-email',
       context: {
         name: user.name,

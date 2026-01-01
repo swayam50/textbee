@@ -17,11 +17,11 @@ interface EmailConfig {
   minutesBeforeExpiry?: number // Send X minutes before expiry
   minutesAfterExpiry?: number  // Send X minutes after expiry
   emailType:
-    | 'first_reminder'
-    | 'second_reminder'
-    | 'third_reminder'
-    | 'final_reminder'
-    | 'last_chance'
+  | 'first_reminder'
+  | 'second_reminder'
+  | 'third_reminder'
+  | 'final_reminder'
+  | 'last_chance'
 }
 
 @Injectable()
@@ -45,7 +45,7 @@ export class AbandonedCheckoutService {
     private userModel: Model<UserDocument>,
     private mailService: MailService,
     private billingService: BillingService,
-  ) {}
+  ) { }
 
   @Cron(CronExpression.EVERY_10_MINUTES)
   async processAbandonedCheckouts() {
@@ -72,7 +72,7 @@ export class AbandonedCheckoutService {
     if (emailConfig.minutesBeforeExpiry !== undefined) {
       // BEFORE EXPIRY: Find sessions that will expire in X minutes
       const targetExpiryTime = new Date(now.getTime() + emailConfig.minutesBeforeExpiry * 60 * 1000)
-      
+
       windowStart = new Date(targetExpiryTime.getTime() - 10 * 60 * 1000)
       windowEnd = new Date(targetExpiryTime.getTime() + 10 * 60 * 1000)
 
@@ -86,7 +86,7 @@ export class AbandonedCheckoutService {
     } else if (emailConfig.minutesAfterExpiry !== undefined) {
       // AFTER EXPIRY: Find sessions that expired X minutes ago
       const targetExpiryTime = new Date(now.getTime() - emailConfig.minutesAfterExpiry * 60 * 1000)
-      
+
       windowStart = new Date(targetExpiryTime.getTime() - 10 * 60 * 1000)
       windowEnd = new Date(targetExpiryTime.getTime() + 10 * 60 * 1000)
 
@@ -163,14 +163,14 @@ export class AbandonedCheckoutService {
         name: user.name?.split(' ')?.[0] || 'there',
         email: user.email,
         checkoutUrl:
-          'https://app.textbee.dev/checkout/pro' /*session.checkoutUrl*/,
+          `${process.env.FRONTEND_URL}/checkout/pro` /*session.checkoutUrl*/,
         planName: this.extractPlanNameFromPayload(session.payload),
         expiresAt: session.expiresAt,
       }
 
       await this.mailService.sendEmailFromTemplate({
         to: user.email,
-        from: 'support@textbee.dev',
+        from: process.env.SUPPORT_EMAIL || 'support@example.com',
         subject: emailConfig.subject,
         template: emailConfig.template,
         context: emailContext,

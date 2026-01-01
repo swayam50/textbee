@@ -108,7 +108,7 @@ export class BillingService {
                 },
                 sendEmail: true,
               })
-              .catch(() => {})
+              .catch(() => { })
           }
         }
         if (effectiveLimits.monthlyLimit && effectiveLimits.monthlyLimit > 0) {
@@ -130,10 +130,10 @@ export class BillingService {
                 },
                 sendEmail: true,
               })
-              .catch(() => {})
+              .catch(() => { })
           }
         }
-      } catch {}
+      } catch { }
       return {
         ...subscription.toObject(),
         usage: {
@@ -153,14 +153,14 @@ export class BillingService {
             effectiveLimits.dailyLimit === -1
               ? 0
               : Math.round(
-                  (processedSmsToday / effectiveLimits.dailyLimit) * 100,
-                ),
+                (processedSmsToday / effectiveLimits.dailyLimit) * 100,
+              ),
           monthlyUsagePercentage:
             effectiveLimits.monthlyLimit === -1
               ? 0
               : Math.round(
-                  (processedSmsLastMonth / effectiveLimits.monthlyLimit) * 100,
-                ),
+                (processedSmsLastMonth / effectiveLimits.monthlyLimit) * 100,
+              ),
         },
       }
     }
@@ -185,7 +185,7 @@ export class BillingService {
               },
               sendEmail: true,
             })
-            .catch(() => {})
+            .catch(() => { })
         }
       }
       if (effectiveLimits.monthlyLimit && effectiveLimits.monthlyLimit > 0) {
@@ -206,10 +206,10 @@ export class BillingService {
               },
               sendEmail: true,
             })
-            .catch(() => {})
+            .catch(() => { })
         }
       }
-    } catch {}
+    } catch { }
 
     return {
       plan,
@@ -231,14 +231,14 @@ export class BillingService {
           effectiveLimits.dailyLimit === -1
             ? 0
             : Math.round(
-                (processedSmsToday / effectiveLimits.dailyLimit) * 100,
-              ),
+              (processedSmsToday / effectiveLimits.dailyLimit) * 100,
+            ),
         monthlyUsagePercentage:
           effectiveLimits.monthlyLimit === -1
             ? 0
             : Math.round(
-                (processedSmsLastMonth / effectiveLimits.monthlyLimit) * 100,
-              ),
+              (processedSmsLastMonth / effectiveLimits.monthlyLimit) * 100,
+            ),
       },
     }
   }
@@ -268,9 +268,9 @@ export class BillingService {
     })
 
     const currentSubscription = await this.getCurrentSubscription(user)
-    if ((currentSubscription?.plan as Plan)?.name ===  payload.planName) {
+    if ((currentSubscription?.plan as Plan)?.name === payload.planName) {
       throw new BadRequestException({
-        message: `You are already on ${payload.planName} plan, please contact billing@textbee.dev to get a custom plan`,
+        message: `You are already on ${payload.planName} plan, please contact ${process.env.SUPPORT_EMAIL} to get a custom plan`,
         code: 'ALREADY_ON_PLAN',
       })
     }

@@ -17,7 +17,7 @@ export class BillingNotificationsProcessor {
     private readonly notificationModel: Model<BillingNotificationDocument>,
     @InjectModel(User.name)
     private readonly userModel: Model<UserDocument>,
-  ) {}
+  ) { }
 
   @Process({ name: 'send', concurrency: 1 })
   async handleSend(job: Job<{
@@ -50,11 +50,11 @@ export class BillingNotificationsProcessor {
     }
 
     const subject = this.subjectForType(payload.type, payload.title)
-    const ctaUrlBase = process.env.FRONTEND_URL || 'https://app.textbee.dev'
+    const ctaUrlBase = process.env.FRONTEND_URL || 'http://localhost:3000'
     const isEmailVerification = payload.type === 'email_verification_required'
     const ctaUrl = isEmailVerification
       ? `${ctaUrlBase}/dashboard/account`
-      : 'https://textbee.dev/#pricing'
+      : `${process.env.FRONTEND_URL}/#pricing`
     const ctaLabel = isEmailVerification ? 'Verify your email' : 'View plans & pricing'
 
     await this.mailService.sendEmailFromTemplate({
@@ -67,7 +67,7 @@ export class BillingNotificationsProcessor {
         message: payload.message,
         ctaLabel,
         ctaUrl,
-        brandName: 'textbee.dev',
+        brandName: process.env.APP_NAME || 'TextBee',
       },
       from: undefined,
     })

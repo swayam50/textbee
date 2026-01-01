@@ -25,7 +25,7 @@ export class SupportService {
     private supportMessageModel: Model<SupportMessageDocument>,
     @InjectModel(User.name) private userModel: Model<UserDocument>,
     private readonly mailService: MailService,
-  ) {}
+  ) { }
 
   async createSupportMessage(
     createSupportMessageDto: CreateSupportMessageDto,
@@ -60,8 +60,9 @@ export class SupportService {
       }
 
       // Send confirmation email to user
+      const appName = process.env.APP_NAME || 'WulfSMS';
       await this.mailService.sendEmailFromTemplate({
-        from: 'support@textbee.dev',
+        from: process.env.SUPPORT_EMAIL || 'support@localhost',
         to: createSupportMessageDto.email,
         cc: process.env.ADMIN_EMAIL,
         subject: `Support Request Submitted: ${createSupportMessageDto.category}-${savedMessage._id}`,
@@ -73,8 +74,9 @@ export class SupportService {
           category: sanitizedDto.category,
           message: sanitizedDto.message,
           appLogoUrl:
-            process.env.APP_LOGO_URL || 'https://textbee.dev/logo.png',
+            process.env.LOGO_URL || 'http://localhost:3000/logo.png',
           currentYear: new Date().getFullYear(),
+          appName: appName,
         },
       })
 
@@ -134,8 +136,9 @@ export class SupportService {
       )
 
       // Send confirmation email
+      const appName = process.env.APP_NAME || 'WulfSMS';
       await this.mailService.sendEmailFromTemplate({
-        from: 'support@textbee.dev',
+        from: process.env.SUPPORT_EMAIL || 'support@localhost',
         to: user.email,
         cc: process.env.ADMIN_EMAIL,
         subject: `Account Deletion Request: ${savedMessage._id}`,
@@ -145,8 +148,9 @@ export class SupportService {
           email: user.email,
           message: sanitizedDto.message || 'No reason provided',
           appLogoUrl:
-            process.env.APP_LOGO_URL || 'https://textbee.dev/logo.png',
+            process.env.LOGO_URL || 'http://localhost:3000/logo.png',
           currentYear: new Date().getFullYear(),
+          appName: appName,
         },
       })
 

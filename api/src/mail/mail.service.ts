@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common'
 
 @Injectable()
 export class MailService {
-  constructor(private readonly mailerService: MailerService) {}
+  constructor(private readonly mailerService: MailerService) { }
 
   async sendEmail({ to, subject, html, from }) {
     const sendMailOptions: ISendMailOptions = {
@@ -32,7 +32,14 @@ export class MailService {
       cc,
       subject,
       template,
-      context,
+      context: {
+        appName: process.env.APP_NAME || 'TextBee',
+        appUrl: process.env.FRONTEND_URL || 'http://localhost:3000',
+        supportEmail: process.env.SUPPORT_EMAIL || 'admin@localhost',
+        logoUrl: process.env.LOGO_URL || 'http://localhost:3000/logo.png',
+        apiUrl: process.env.API_URL || 'http://localhost:3000',
+        ...context,
+      },
     }
 
     if (from) {

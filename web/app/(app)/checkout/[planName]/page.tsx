@@ -29,7 +29,7 @@ export default function CheckoutPage({ params }) {
         if (retries > 0) {
           initiateCheckout(retries - 1)
         } else {
-          setError(error.response?.data?.message || 'Failed to create checkout session. Please try again or contact billing@textbee.dev.')
+          setError(error.response?.data?.message || `Failed to create checkout session. Please try again or contact ${process.env.NEXT_PUBLIC_SUPPORT_EMAIL}.`)
           console.error(error.response?.data?.message)
         }
       }
